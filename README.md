@@ -1,5 +1,23 @@
-# Sequence Modeling Benchmarks and Temporal Convolutional Networks (TCN)
+# TCN_KF
 
+This repository combines motion-estimation experiments with Temporal Convolutional Network (TCN) sequence-modeling code. The existing benchmark documentation and paper attribution are retained below.
+
+## Repository map
+- main/: Kalman and adaptive-filter methods, LSTM/TCN models, experiment runners, and result/data folders.
+- TCN_original_code/: sequence-modeling benchmark code described in the reference section.
+- motor/, sim/, and sim_dataset/: motor or simulation-related inputs and experiments.
+- lstm_normalization/ and tcn_normalization/: model experiments organized by normalization approach.
+- LICENSE: repository license.
+
+## Motion-estimation starting point
+main/main.py compares Kalman-filter outputs on simulation data. It currently expects sim_data/raw_data_all.txt; make sure that file is available at the expected location or update the path before running. The training and loading scripts for LSTM and TCN are also under main/.
+
+## Requirements
+Python 3, PyTorch, NumPy, and Matplotlib. Some benchmark datasets are external; see the benchmark documentation below.
+
+## Original TCN benchmark documentation
+
+### Sequence Modeling Benchmarks and Temporal Convolutional Networks (TCN)
 
 This repository contains the experiments done in the work [An Empirical Evaluation of Generic Convolutional and Recurrent Networks for Sequence Modeling](https://arxiv.org/abs/1803.01271) by Shaojie Bai, J. Zico Kolter and Vladlen Koltun.
 
@@ -16,7 +34,7 @@ Experiments are done in PyTorch. If you find this repository helpful, please cit
 }
 ```
 
-## Domains and Datasets
+#### Domains and Datasets
 
 **Update**: The code should be directly runnable with PyTorch v1.0.0 or above (PyTorch v>1.3.0 strongly recommended). The older versions of PyTorch are no longer supported.
 
@@ -36,7 +54,7 @@ This repository contains the benchmarks to the following tasks, with details exp
 
 While some of the large datasets are not included in this repo, we use the [observations](https://github.com/edwardlib/observations) package to download them, which can be easily installed using pip. 
 
-## Usage
+#### Usage
 
 Each task is contained in its own directory, with the following structure:
 
